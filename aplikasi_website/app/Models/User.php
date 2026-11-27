@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function bisaMasukAdmin(): bool
+    {
+        return $this->is_active && in_array($this->role, ['admin', 'editor'], true);
+    }
 }
