@@ -4,9 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>${APP_NAME}</title>
+    <title>{{ config('app.name') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    
+<body class="custom-scrollbar bg-[#0A0C18] text-white">
+    {{-- <x-navbar/> --}}
+
+    <main class="flex-1 p-10 pt-20 md:p-12 overflow-y-auto h-full w-full">
+        
+        {{-- Notifikasi sukses --}}
+        @if(session('success'))
+            <div class="bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-3 rounded-lg mb-8 w-full">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @yield('content')
+
+    </main>
+
+    <x-footer/>
 </body>
 </html>

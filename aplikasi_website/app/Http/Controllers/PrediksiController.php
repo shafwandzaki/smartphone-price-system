@@ -2,9 +2,67 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\StorePredictionRequest;
+use App\Models\Prediksi;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PrediksiController extends Controller
 {
-    //
+    public function create(): View
+    {
+        return view('prediksi.prediksi');
+    }
+
+    public function store(StorePredictionRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        $spec = $request->resolvedSpec();
+        $sides = array_values($data['sides']);
+
+        $prediksi = DB::transaction(function () use ($request, $data, $spec, $sides) {
+            $prediksi = Prediksi::create([
+                'session_id' => $request->session()->getId(),
+                'brand' => $spec['brand'],                     // nama kanonis dari katalog
+                'model' => $spec['model'],
+                'storage_gb' => $spec['storage'],
+                'ram_gb' => $spec['ram'] ?? 0,                 // dari katalog, bukan dari form
+                'service_life_months' => $data['service_life_months'],
+                'battery_health' => $data['battery_health'] ?? null,
+                'has_warranty' => $data['has_warranty'] === 'ya',
+                'has_box' => $data['has_box'] === 'ya',
+                'has_accessories' => $data['has_accessories'] === 'ya',
+            ]);
+
+            foreach (array_values($request->file('photos')) as $i => $file) {
+                $path = $file->storeAs(
+                    'prediksi-foto/' . $prediksi->uuid,
+                    Str::uuid() . '.' . $file->extension(),
+                    'local',                                   // privat: storage/app/private
+                );
+
+                $prediksi->foto()->create([
+                    'upload_order' => $i,
+                    'side' => $sides[$i],
+                    'path' => $path,
+                    'original_name' => Str::limit($file->getClientOriginalName(), 240, ''),
+                    'mime' => $file->getMimeType() ?? 'image/jpeg',
+                    'size_bytes' => $file->getSize(),
+                    'delete_after' => now()->addDays(30),
+                ]);
+            }
+
+            return $prediksi;
+        });
+
+        // Langkah berikutnya: jalankan pipeline RF -> CNN -> Fuzzy di sini.
+        return redirect()->route('prediksi.show', $prediksi);
+    }
+
+    public function show(Prediksi $prediksi): View
+    {
+        return view('prediksi.hasil', ['prediksi' => $prediksi->load('foto')]);
+    }
 }

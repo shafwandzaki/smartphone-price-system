@@ -14,6 +14,13 @@ return [
     |
     */
 
+    'ai' => [
+    'timeout' => (int) env('AI_TIMEOUT', 60),
+    'rf' => ['url' => env('AI_RF_URL', 'http://127.0.0.1:8001')],
+    'cnn' => ['url' => env('AI_CNN_URL', 'http://127.0.0.1:8002')],
+    'fuzzy' => ['url' => env('AI_FUZZY_URL', 'http://127.0.0.1:8003')],
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
