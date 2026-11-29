@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePredictionRequest;
 use App\Models\Prediksi;
+use App\Services\PrediksiPipeline;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -16,7 +17,7 @@ class PrediksiController extends Controller
         return view('prediksi.prediksi');
     }
 
-    public function store(StorePredictionRequest $request): RedirectResponse
+    public function store(StorePredictionRequest $request, PrediksiPipeline $pipeline): RedirectResponse
     {
         $data = $request->validated();
         $spec = $request->resolvedSpec();
@@ -57,12 +58,23 @@ class PrediksiController extends Controller
             return $prediksi;
         });
 
-        // Langkah berikutnya: jalankan pipeline RF -> CNN -> Fuzzy di sini.
+        $pipeline->jalankan($prediksi);   // RF -> CNN -> Fuzzy; hasil dan status tersimpan di $prediksi
+
         return redirect()->route('prediksi.show', $prediksi);
     }
 
     public function show(Prediksi $prediksi): View
     {
         return view('prediksi.hasil', ['prediksi' => $prediksi->load('foto')]);
+    }
+
+    /** Memproses ulang prediksi yang gagal (foto sudah tersimpan, tidak perlu diunggah lagi). */
+    public function ulang(Prediksi $prediksi, PrediksiPipeline $pipeline): RedirectResponse
+    {
+        abort_unless($prediksi->status === 'failed', 404);
+
+        $pipeline->jalankan($prediksi);
+
+        return redirect()->route('prediksi.show', $prediksi);
     }
 }

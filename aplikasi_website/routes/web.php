@@ -12,4 +12,4 @@ Route::get('/prediksi', [PrediksiController::class, 'create'])->name('prediksi.c
 Route::post('/prediksi', [PrediksiController::class, 'store'])->middleware('throttle:10,1')->name('prediksi.store');
 Route::get('/prediksi/{prediksi}', [PrediksiController::class, 'show'])->name('prediksi.show');
 Route::get('/api/catalog', [CatalogController::class, 'index'])->name('catalog.index');
-
+Route::post('/prediksi/{prediksi}/ulang', [PrediksiController::class, 'ulang'])->middleware('throttle:10,1')->name('prediksi.ulang');
