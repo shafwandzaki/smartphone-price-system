@@ -12,6 +12,7 @@ Hanya butuh library httpx (sudah ada di venv setiap layanan).
 import argparse
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 
@@ -77,6 +78,11 @@ def ask_number(label, cast=int, optional=False, lo=0, hi=None):
             print("  Masukkan angka yang valid.")
 
 
+def parse_paths(text):
+    """Memecah path foto yang diseret ke terminal (boleh banyak; yang berspasi otomatis diberi tanda kutip)."""
+    return [a or b for a, b in re.findall(r'"([^"]+)"|(\S+)', text)]
+
+
 def interactive(rf_url):
     cat = call("RF", rf_url, "GET", "/catalog")["brands"]
     brand = ask_choice("Merek:", [b["brand"] for b in cat])
@@ -90,7 +96,7 @@ def interactive(rf_url):
         "battery_health": ask_number("Kesehatan baterai % ", float, optional=True, hi=100),
         "garansi": ask_yes_no("Garansi"), "completeness": ask_yes_no("Kelengkapan (dus/dokumen)"),
         "accessories": ask_yes_no("Aksesoris bawaan"),
-    }, input("\nPath foto ponsel (seret file ke jendela ini lalu Enter): ").strip().strip('"').strip("'")
+    }, parse_paths(input("\nPath foto (boleh lebih dari satu; seret semua file ke jendela ini lalu Enter): "))
 
 
 def main():
@@ -99,7 +105,8 @@ def main():
     ap.add_argument("--service-life", type=int, help="masa pakai dalam bulan")
     ap.add_argument("--battery-health", type=float)
     ap.add_argument("--garansi"); ap.add_argument("--completeness"); ap.add_argument("--accessories")
-    ap.add_argument("--foto"); ap.add_argument("--json", action="store_true", help="cetak hasil gabungan sebagai JSON")
+    ap.add_argument("--foto", nargs="+", help="satu atau lebih path foto layar depan")
+    ap.add_argument("--json", action="store_true", help="cetak hasil gabungan sebagai JSON")
     ap.add_argument("--rf", default="http://127.0.0.1:8001"); ap.add_argument("--cnn", default="http://127.0.0.1:8002")
     ap.add_argument("--fuzzy", default="http://127.0.0.1:8003")
     a = ap.parse_args()
@@ -113,13 +120,22 @@ def main():
         spec, foto = interactive(a.rf)
     spec = {k: v for k, v in spec.items() if v is not None}
 
-    foto_path = Path(foto)
-    if not foto_path.is_file():
-        sys.exit(f"\nERROR: file foto tidak ditemukan: {foto}")
+    foto_paths = [Path(f) for f in foto]
+    if not foto_paths:
+        sys.exit("\nERROR: minimal satu foto diperlukan.")
+    for fp in foto_paths:
+        if not fp.is_file():
+            sys.exit(f"\nERROR: file foto tidak ditemukan: {fp}")
 
     rf = call("RF", a.rf, "POST", "/predict", json=spec)
-    mime = mimetypes.guess_type(foto_path.name)[0] or "image/jpeg"
-    cnn = call("CNN", a.cnn, "POST", "/predict-image", files={"file": (foto_path.name, foto_path.read_bytes(), mime)})
+    def _mime(p):
+        return mimetypes.guess_type(p.name)[0] or "image/jpeg"
+    if len(foto_paths) == 1:
+        fp = foto_paths[0]
+        cnn = call("CNN", a.cnn, "POST", "/predict-image", files={"file": (fp.name, fp.read_bytes(), _mime(fp))})
+    else:   # banyak foto: field harus bernama "files" (diulang), skor keseluruhan = skor terburuk
+        cnn = call("CNN", a.cnn, "POST", "/predict-images",
+                   files=[("files", (fp.name, fp.read_bytes(), _mime(fp))) for fp in foto_paths])
     fz = call("FUZZY", a.fuzzy, "POST", "/recommend", json={
         "estimasi_harga_pasar": rf["estimasi_harga_pasar"], "skor_kondisi": cnn["skor_kondisi"],
         "rentang_estimasi": rf.get("rentang_estimasi")})
@@ -135,6 +151,10 @@ def main():
           + (f"  (rentang {rp(r['bawah'])} - {rp(r['atas'])})" if r else ""))
     print(f" [2] CNN              : skor kondisi {cnn['skor_kondisi']} / 100 (100 = terbaik)  ->  {cnn['kategori_kualitas']}")
     print(f"                        kerusakan: {', '.join(cnn['kerusakan_terdeteksi']) or 'tidak ada terdeteksi'}")
+    if "detail_per_foto" in cnn:
+        print(f"                        {cnn['jumlah_foto']} foto, skor keseluruhan = yang terburuk (rata-rata {cnn['skor_rata_rata']}):")
+        for d in cnn["detail_per_foto"]:
+            print(f"                          - foto {d['index'] + 1} ({d['filename']}): {d['skor_kondisi']}")
     print(f" [3] Fuzzy Mamdani    : {fz['faktor_harga_persen']}% dari estimasi pasar")
     print(f"\n >>> REKOMENDASI HARGA JUAL : {rp(fz['harga_rekomendasi'])}", end="")
     fr = fz.get("rentang_rekomendasi")

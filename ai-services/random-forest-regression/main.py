@@ -84,11 +84,20 @@ def catalog():
     """Daftar brand/model/storage yang dikenal model (untuk dropdown di website)."""
     if BUNDLE is None:
         raise HTTPException(503, "Model belum tersedia. Jalankan train.py dulu.")
-    out = {}
+    out, specs = {}, {}
     for r in BUNDLE["catalog"]:
         out.setdefault(r["brand"], {}).setdefault(r["model"], []).append(r["storage"])
+        ram, year = r.get("ram"), r.get("release_year")
+        specs.setdefault((r["brand"], r["model"]), []).append({
+            "storage": r["storage"],
+            "ram": int(round(ram)) if ram is not None else None,
+            "release_year": int(round(year)) if year is not None else None,
+        })
     return {"brands": [
-        {"brand": b, "models": [{"model": m, "storages": sorted(s)} for m, s in sorted(ms.items())]}
+        {"brand": b, "models": [
+            {"model": m, "storages": sorted(s),                     # tetap ada (dipakai run_pipeline.py)
+             "specs": sorted(specs[(b, m)], key=lambda x: x["storage"])}   # BARU: RAM dan tahun rilis per storage
+            for m, s in sorted(ms.items())]}
         for b, ms in sorted(out.items())]}
 
 

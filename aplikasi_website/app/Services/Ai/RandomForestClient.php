@@ -70,6 +70,6 @@ class RandomForestClient extends AiClient
 
     public function health(): array
     {
-        return $this->run(fn (PendingRequest $http) => $http->get('/health'));
+        return $this->run(fn (PendingRequest $http) => $http->timeout(5)->get('/health'));
     }
 }
