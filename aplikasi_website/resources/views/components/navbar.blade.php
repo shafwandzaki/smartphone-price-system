@@ -4,7 +4,7 @@
     $menus = [
         ['label' => 'Beranda',  'route' => 'pages.beranda'],
         ['label' => 'Tentang',  'route' => 'pages.tentang'],
-        ['label' => 'Prediksi', 'route' => 'prediksi.prediksi'],
+        ['label' => 'Prediksi', 'route' => 'prediksi.create'],
     ];
 
     $linkBase   = 'block px-4 py-2.5 rounded-xl transition-all duration-200 text-sm';
@@ -30,7 +30,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-8 h-8 text-blue-500">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
         </svg>
-        <h2 class="text-xl font-bold text-white">dzaki.</h2>
+        <h2 class="text-xl font-bold text-white">Resale</h2>
     </a>
 
     {{-- Menu desktop --}}

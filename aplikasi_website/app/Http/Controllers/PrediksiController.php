@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePredictionRequest;
 use App\Models\Prediksi;
 use App\Services\PrediksiPipeline;
+use App\Services\LaporanPdf;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Http\Response;
 
 class PrediksiController extends Controller
 {
@@ -76,5 +78,17 @@ class PrediksiController extends Controller
         $pipeline->jalankan($prediksi);
 
         return redirect()->route('prediksi.show', $prediksi);
+    }
+
+    public function pdf(Prediksi $prediksi, LaporanPdf $laporan): Response
+    {
+        abort_unless($prediksi->status === 'completed', 404);
+
+        $nama = 'laporan-valuasi-' . Str::slug($prediksi->brand . ' ' . $prediksi->model) . '-' . substr($prediksi->uuid, 0, 8) . '.pdf';
+
+        return response($laporan->buat($prediksi), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $nama . '"',
+        ]);
     }
 }

@@ -8,10 +8,14 @@ use App\Http\Controllers\PrediksiController;
 //     return view('layouts/app');
 // });
 
+Route::view('/', 'pages.beranda')->name('pages.beranda');
+Route::view('/tentang', 'pages.tentang')->name('pages.tentang');
+
 Route::get('/prediksi', [PrediksiController::class, 'create'])->name('prediksi.create');
 Route::post('/prediksi', [PrediksiController::class, 'store'])->middleware('throttle:10,1')->name('prediksi.store');
 Route::get('/prediksi/{prediksi}', [PrediksiController::class, 'show'])->name('prediksi.show');
 Route::get('/api/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::post('/prediksi/{prediksi}/ulang', [PrediksiController::class, 'ulang'])->middleware('throttle:10,1')->name('prediksi.ulang');
+Route::get('/prediksi/{prediksi}/pdf', [PrediksiController::class, 'pdf'])->middleware('throttle:20,1')->name('prediksi.pdf');
 
 Route::prefix('admin')->name('admin.')->group(base_path('routes/admin.php'));

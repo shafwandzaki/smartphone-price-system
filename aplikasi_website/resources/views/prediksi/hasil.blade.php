@@ -140,9 +140,9 @@
         </p>
 
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-ink-800 px-6 py-2.5 text-sm font-semibold text-slate-500" title="Segera tersedia">
-                <x-icon name="file-text" size="size-4" /> Unduh PDF (segera)
-            </span>
+            <a href="{{ route('prediksi.pdf', $prediksi) }}" class="inline-flex items-center gap-2 rounded-full bg-ink-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-ink-700">
+                <x-icon name="file-text" size="size-4" /> Unduh PDF
+            </a>
             <a href="{{ route('prediksi.create') }}" class="btn-primary"><x-icon name="refresh-cw" size="size-4" /> Kembali Prediksi</a>
         </div>
     @endif

@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="custom-scrollbar bg-[#0A0C18] text-white">
-    {{-- <x-navbar/> --}}
+    <x-navbar/>
 
     <main class="flex-1 p-10 pt-20 md:p-12 overflow-y-auto h-full w-full">
         
