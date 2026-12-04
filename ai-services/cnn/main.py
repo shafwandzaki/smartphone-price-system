@@ -110,14 +110,6 @@ def health():
             "classes": [KEYS[c] for c in P.RAW_CLASSES], "peringatan_model": warnings}
 
 
-# Endpoint LAMA — 100% identik kontrak input & output-nya
-@app.post("/predict-image")
-def predict_image(file: UploadFile = File(...)):
-    if MODEL is None:
-        raise HTTPException(503, f"Model belum tersedia. {LOAD_ERROR or ''}".strip())
-    return _evaluate_single_file(file)
-
-
 # Endpoint BARU — khusus banyak foto sekaligus dari Laravel
 @app.post(
     "/predict-images",
