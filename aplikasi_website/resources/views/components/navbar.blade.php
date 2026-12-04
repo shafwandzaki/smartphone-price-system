@@ -2,9 +2,9 @@
 
 @php
     $menus = [
-        ['label' => 'Beranda',  'route' => 'pages.beranda'],
-        ['label' => 'Tentang',  'route' => 'pages.tentang'],
-        ['label' => 'Prediksi', 'route' => 'prediksi.create'],
+        ['label' => 'Homepage',  'route' => 'pages.beranda'],
+        ['label' => 'About',  'route' => 'pages.tentang'],
+        ['label' => 'Prediction', 'route' => 'prediksi.create'],
     ];
 
     $linkBase   = 'block px-4 py-2.5 rounded-xl transition-all duration-200 text-sm';
