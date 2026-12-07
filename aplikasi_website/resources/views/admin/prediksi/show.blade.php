@@ -27,12 +27,12 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2" x-data="{ buka: false }">
-        <a href="{{ route('prediksi.show', $p) }}" target="_blank" class="rounded-full bg-ink-700 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-ink-600">Lihat halaman pengguna</a>
+        <a href="{{ route('prediksi.show', $p) }}" target="_blank" class="rounded-xl bg-blue-400/15 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500/30">Lihat halaman pengguna</a>
         <form method="POST" action="{{ route('admin.prediksi.ulang', $p) }}">
             @csrf
-            <button type="submit" class="rounded-full bg-ink-700 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-ink-600">Proses ulang</button>
+            <button type="submit" class="rounded-xl bg-yellow-500/15 px-4 py-2 text-xs font-semibold text-yellow-500 hover:bg-yellow-500/30">Proses ulang</button>
         </form>
-        <button type="button" @click="buka = true" class="rounded-full bg-red-500/15 px-4 py-2 text-xs font-semibold text-red-300 hover:bg-red-500/25">Hapus</button>
+        <button type="button" @click="buka = true" class="rounded-xl bg-red-500/15 px-4 py-2 text-xs font-semibold text-red-500 hover:bg-red-400/30">Hapus</button>
 
         <div x-show="buka" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" @keydown.escape.window="buka = false">
             <div class="w-full max-w-md rounded-2xl border border-white/10 bg-ink-800 p-6" @click.outside="buka = false">
@@ -57,26 +57,26 @@
 
 {{-- ============================== HASIL ============================== --}}
 <div class="mt-8 grid gap-4 md:grid-cols-3">
-    <div class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Harga pasar (Random Forest)</p>
         <p class="mt-2 text-2xl font-extrabold text-white">{{ $rp($p->market_price) }}</p>
         <p class="mt-1 text-xs text-slate-500">Kisaran {{ $rp($p->market_price_min) }} - {{ $rp($p->market_price_max) }}</p>
     </div>
-    <div class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Kondisi fisik (CNN)</p>
         <p class="mt-2 text-2xl font-extrabold text-white">{{ $skor !== null ? number_format($skor, 2, ',', '.') . ' / 100' : '-' }}</p>
         <p class="mt-1 text-xs text-slate-500">{{ $p->condition_category ?? '-' }}{{ $p->detected_damage ? ' · ' . implode(', ', $p->detected_damage) : '' }}</p>
     </div>
-    <div class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rekomendasi (Fuzzy)</p>
-        <p class="mt-2 text-2xl font-extrabold text-accent-400">{{ $rp($p->recommended_price) }}</p>
-        <p class="mt-1 text-xs text-slate-500">{{ $p->fuzzy_ratio !== null ? $p->fuzzy_ratio . '% dari harga pasar' : '-' }} &middot; kisaran {{ $rp($p->recommended_price_min) }} - {{ $rp($p->recommended_price_max) }}</p>
+    <div class="rounded-2xl bg-[#0019a7] p-5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Rekomendasi (Fuzzy)</p>
+        <p class="mt-2 text-2xl font-extrabold text-white">{{ $rp($p->recommended_price) }}</p>
+        <p class="mt-1 text-xs text-slate-300">{{ $p->fuzzy_ratio !== null ? $p->fuzzy_ratio . '% dari harga pasar' : '-' }} &middot; kisaran {{ $rp($p->recommended_price_min) }} - {{ $rp($p->recommended_price_max) }}</p>
     </div>
 </div>
 
 <div class="mt-6 grid gap-6 lg:grid-cols-3">
     {{-- Input --}}
-    <section class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+    <section class="rounded-2xl border border-white/10 bg-white/5 p-5">
         <h3 class="font-semibold text-white">Spesifikasi input</h3>
         <dl class="mt-4 space-y-2 text-sm">
             @foreach ([
@@ -92,17 +92,17 @@
                 <div class="flex justify-between gap-3"><dt class="text-slate-400">{{ $label }}</dt><dd class="text-right font-medium text-white">{{ $nilai }}</dd></div>
             @endforeach
         </dl>
-        <p class="mt-4 border-t border-white/5 pt-3 text-[11px] leading-relaxed text-slate-500">
+        <p class="mt-4 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-slate-500">
             RF {{ $p->rf_version ?? '-' }}<br>CNN {{ $p->cnn_version ?? '-' }}<br>Fuzzy {{ $p->fuzzy_version ?? '-' }}
         </p>
     </section>
 
     {{-- Foto --}}
-    <section class="rounded-2xl border border-white/5 bg-ink-800/80 p-5 lg:col-span-2">
+    <section class="rounded-2xl border border-white/10 bg-white/5 p-5 lg:col-span-2">
         <h3 class="font-semibold text-white">Foto ({{ $p->foto->count() }})</h3>
         <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
             @forelse ($p->foto as $f)
-                <figure class="overflow-hidden rounded-xl border border-white/5 bg-ink-900">
+                <figure class="overflow-hidden rounded-xl border border-white/10 bg-ink-900">
                     <a href="{{ route('admin.prediksi.foto', [$p, $f]) }}" target="_blank">
                         <img src="{{ route('admin.prediksi.foto', [$p, $f]) }}" alt="Foto {{ $f->upload_order + 1 }}" loading="lazy" class="aspect-4/3 w-full object-cover">
                     </a>
@@ -131,7 +131,7 @@
 
 {{-- Aturan fuzzy + peringatan --}}
 <div class="mt-6 grid gap-6 lg:grid-cols-2">
-    <section class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+    <section class="rounded-2xl border border-white/10 p-5">
         <h3 class="font-semibold text-white">Aturan fuzzy aktif</h3>
         <ul class="mt-4 space-y-2 text-sm">
             @forelse ($p->active_rules ?? [] as $a)
@@ -144,7 +144,7 @@
             @endforelse
         </ul>
     </section>
-    <section class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+    <section class="rounded-2xl border border-white/10 p-5">
         <h3 class="font-semibold text-white">Peringatan</h3>
         <ul class="mt-4 list-inside list-disc space-y-1 text-sm text-amber-200">
             @forelse ($p->warnings ?? [] as $w)
@@ -157,14 +157,14 @@
 </div>
 
 {{-- Panggilan API --}}
-<section class="mt-6 rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+<section class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
     <h3 class="font-semibold text-white">Panggilan API</h3>
-    <div class="mt-4 overflow-x-auto">
-        <table class="w-full min-w-[40rem] text-left text-sm">
+    <div class="mt-4 overflow-x-auto custom-scrollbar">
+        <table class="w-full min-w-160 text-left text-sm">
             <thead class="text-[11px] uppercase tracking-wider text-slate-500">
                 <tr><th class="pb-3 pr-4 font-semibold">Waktu</th><th class="pb-3 pr-4 font-semibold">Layanan</th><th class="pb-3 pr-4 font-semibold">Hasil</th><th class="pb-3 pr-4 text-right font-semibold">Durasi</th><th class="pb-3 font-semibold">Keterangan</th></tr>
             </thead>
-            <tbody class="divide-y divide-white/5 align-top">
+            <tbody class="divide-y divide-white/10 align-top">
                 @forelse ($p->apiLogs as $l)
                     <tr>
                         <td class="whitespace-nowrap py-3 pr-4 text-slate-400">{{ $l->created_at->format('H:i:s') }}</td>

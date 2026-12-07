@@ -8,10 +8,10 @@
     $inputKelas = 'mt-1.5 rounded-lg border border-white/10 bg-ink-900 px-3 py-2 text-sm text-white focus:border-accent-400 focus:outline-none focus:ring-1 focus:ring-accent-400';
 @endphp
 
-<form method="GET" action="{{ route('admin.prediksi.index') }}" class="flex flex-wrap items-end gap-3">
+<form method="GET" action="{{ route('admin.prediksi.index') }}" class="flex flex-wrap items-end gap-2">
     <div>
         <label class="block text-xs font-medium text-slate-400" for="q">Cari perangkat</label>
-        <input id="q" type="text" name="q" value="{{ $filter['q'] ?? '' }}" placeholder="mis. iPhone 15" class="{{ $inputKelas }} w-56">
+        <input id="q" type="text" name="q" value="{{ $filter['q'] ?? '' }}" placeholder="Cari..." class="{{ $inputKelas }} w-36">
     </div>
     <div>
         <label class="block text-xs font-medium text-slate-400" for="status">Status</label>
@@ -22,15 +22,15 @@
             @endforeach
         </select>
     </div>
-    <button type="submit" class="rounded-full bg-ink-700 px-5 py-2 text-sm font-semibold text-slate-100 hover:bg-ink-600">Terapkan</button>
+    <button type="submit" class="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black">Cari</button>
     @if (filled($filter['q'] ?? null) || filled($filter['status'] ?? null))
         <a href="{{ route('admin.prediksi.index') }}" class="py-2 text-sm text-slate-400 hover:text-white">Reset</a>
     @endif
 </form>
 
-<div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80">
-    <table class="w-full min-w-[56rem] text-left text-sm">
-        <thead class="border-b border-white/5 text-[11px] uppercase tracking-wider text-slate-500">
+<div class="mt-6 overflow-x-auto rounded-2xl border border-white/10 custom-scrollbar">
+    <table class="w-full min-w-4xl text-left text-sm">
+        <thead class="border-b border-white/5 text-[11px] uppercase tracking-wider text-white bg-white/5">
             <tr>
                 <th class="px-4 py-3 font-semibold">Waktu</th>
                 <th class="px-4 py-3 font-semibold">Perangkat</th>
@@ -54,7 +54,7 @@
                     <td class="px-4 py-3 text-right font-medium text-white">{{ $p->recommended_price ? 'Rp' . number_format($p->recommended_price, 0, ',', '.') : '-' }}</td>
                     <td class="px-4 py-3 text-right text-slate-400">{{ $p->duration_ms ? number_format($p->duration_ms / 1000, 1, ',', '.') . ' dtk' : '-' }}</td>
                     <td class="px-4 py-3 text-center text-slate-400">{{ $p->foto_count }}</td>
-                    <td class="px-4 py-3 text-right"><a href="{{ route('admin.prediksi.show', $p) }}" class="text-xs font-semibold text-accent-400 hover:underline">Detail</a></td>
+                    <td class="px-4 py-3 text-right"><a href="{{ route('admin.prediksi.show', $p) }}" class="text-xs font-medium text-white hover:underline">Detail</a></td>
                 </tr>
             @empty
                 <tr><td colspan="9" class="px-4 py-12 text-center text-slate-500">Tidak ada prediksi yang cocok.</td></tr>

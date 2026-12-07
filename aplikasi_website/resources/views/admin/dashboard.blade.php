@@ -65,7 +65,7 @@
                             <td class="py-3 pr-4 text-right text-white">{{ $p->recommended_price ? 'Rp' . number_format($p->recommended_price, 0, ',', '.') : '-' }}</td>
                             <td class="py-3 text-right">
                                 @if ($detail)
-                                    <a href="{{ route('admin.prediksi.show', $p) }}" class="text-sm text-slate-500 text-accent-400 hover:underline">Detail</a>
+                                    <a href="{{ route('admin.prediksi.show', $p) }}" class="text-sm text-white underline hover:text-slate-400">Detail</a>
                                 @endif
                             </td>
                         </tr>

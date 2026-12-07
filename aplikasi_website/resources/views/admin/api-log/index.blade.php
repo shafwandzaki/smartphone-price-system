@@ -11,7 +11,7 @@
 <div class="grid gap-4 md:grid-cols-3">
     @foreach ($nama as $kunci => $label)
         @php $r = $ringkasan[$kunci] ?? null; @endphp
-        <div class="rounded-2xl border border-white/5 bg-ink-800/80 p-5">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
             <p class="text-sm font-semibold text-white">{{ $label }}</p>
             @if ($r)
                 <p class="mt-3 text-2xl font-extrabold text-white">{{ number_format($r->total, 0, ',', '.') }} <span class="text-sm font-medium text-slate-400">panggilan</span></p>
@@ -45,14 +45,14 @@
             <option value="gagal" @selected(($filter['hasil'] ?? '') === 'gagal')>Gagal</option>
         </select>
     </div>
-    <button type="submit" class="rounded-full bg-ink-700 px-5 py-2 text-sm font-semibold text-slate-100 hover:bg-ink-600">Terapkan</button>
+    <button type="submit" class="rounded-xl bg-white px-6 py-2 text-sm font-semibold text-black hover:bg-white/50">Cek</button>
     @if (filled($filter['service'] ?? null) || filled($filter['hasil'] ?? null))
-        <a href="{{ route('admin.api-log.index') }}" class="py-2 text-sm text-slate-400 hover:text-white">Reset</a>
+        <a href="{{ route('admin.api-log.index') }}" class="py-2 text-sm font-semibold text-white hover:text-slate-400">Reset</a>
     @endif
 </form>
 
-<div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80">
-    <table class="w-full min-w-[52rem] text-left text-sm">
+<div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80 custom-scrollbar">
+    <table class="w-full min-w-208 text-left text-sm">
         <thead class="border-b border-white/5 text-[11px] uppercase tracking-wider text-slate-500">
             <tr>
                 <th class="px-4 py-3 font-semibold">Waktu</th>
@@ -72,7 +72,7 @@
                     <td class="whitespace-nowrap px-4 py-3 text-right text-slate-300">{{ $l->duration_ms !== null ? number_format($l->duration_ms, 0, ',', '.') . ' ms' : '-' }}</td>
                     <td class="px-4 py-3 text-xs">
                         @if ($l->prediksi)
-                            <a href="{{ route('admin.prediksi.show', $l->prediksi) }}" class="text-accent-400 hover:underline">{{ $l->prediksi->brand }} {{ $l->prediksi->model }}</a>
+                            <a href="{{ route('admin.prediksi.show', $l->prediksi) }}" class="text-white hover:text-blue-400 hover:underline">{{ $l->prediksi->brand }} {{ $l->prediksi->model }}</a>
                         @else
                             <span class="text-slate-600">-</span>
                         @endif
@@ -80,7 +80,7 @@
                     <td class="px-4 py-3 text-xs text-slate-400">
                         @if ($l->error)<p class="mb-1 text-red-300">{{ $l->error }}</p>@endif
                         <details>
-                            <summary class="cursor-pointer text-accent-400">Lihat payload</summary>
+                            <summary class="cursor-pointer text-accent-400 hover:text-blue-400">Lihat payload</summary>
                             <p class="mt-2 font-semibold text-slate-300">Request</p>
                             <pre class="mt-1 max-h-60 overflow-auto rounded-lg bg-ink-900 p-3 text-[11px] text-slate-300">{{ $json($l->request_payload) }}</pre>
                             <p class="mt-2 font-semibold text-slate-300">Response</p>
