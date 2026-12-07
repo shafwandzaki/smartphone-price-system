@@ -11,7 +11,7 @@
 </div>
 
 <div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80">
-    <table class="w-full min-w-[40rem] text-left text-sm">
+    <table class="w-full min-w-160 text-left text-sm">
         <thead class="border-b border-white/5 text-[11px] uppercase tracking-wider text-slate-500">
             <tr>
                 <th class="px-4 py-3 font-semibold">Urutan</th>
