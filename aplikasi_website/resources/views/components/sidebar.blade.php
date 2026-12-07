@@ -9,7 +9,7 @@
             ['Teks Hero & Ajakan', 'admin.beranda.hero.edit', 'sliders'],
             ['Statistik', 'admin.beranda.statistik.index', 'cpu'],
             ['Cara Kerja', 'admin.beranda.cara-kerja.index', 'check-circle'],
-            ['Merek "Segera"', 'admin.beranda.merek.index', 'tag'],
+            ['Merek', 'admin.beranda.merek.index', 'tag'],
             ['Fitur Unggulan', 'admin.beranda.fitur.index', 'zap'],
             ['FAQ', 'admin.beranda.faq.index', 'file-text'],
         ]],
@@ -37,18 +37,20 @@
     @foreach ($menu as $grup)
         <div>
             @if ($grup['label'])
-                <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">{{ $grup['label'] }}</p>
+                <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{{ $grup['label'] }}</p>
             @endif
             <ul class="space-y-1">
                 @foreach ($grup['items'] as [$label, $rute, $ikon])
                     @php
                         $ada = \Illuminate\Support\Facades\Route::has($rute);
-                        $aktif = $ada && request()->routeIs(str_ends_with($rute, '.dashboard') ? $rute : \Illuminate\Support\Str::beforeLast($rute, '.') . '.*');
+                        $induk = \Illuminate\Support\Str::beforeLast($rute, '.');
+                        $pola  = substr_count($rute, '.') >= 2 ? $induk . '.*' : $rute;
+                        $aktif = $ada && request()->routeIs($pola);
                     @endphp
                     <li>
                         @if ($ada)
                             <a href="{{ route($rute) }}"
-                               class="flex items-center gap-3 rounded-lg px-3 py-2 transition {{ $aktif ? 'bg-ink-700 font-semibold text-white' : 'text-slate-300 hover:bg-ink-800 hover:text-white' }}">
+                               class="flex items-center gap-3 rounded-lg px-3 py-2 transition {{ $aktif ? 'bg-white/10 font-semibold text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">
                                 <x-icon :name="$ikon" size="size-4 {{ $aktif ? 'text-accent-400' : 'text-slate-500' }}" />
                                 {{ $label }}
                             </a>
@@ -66,6 +68,6 @@
     @endforeach
 </nav>
 
-<div class="border-t border-white/5 px-5 py-4 text-xs text-slate-500">
-    <a href="{{ url('/') }}" target="_blank" class="hover:text-slate-300">Lihat situs &rarr;</a>
+<div class="border-t border-white/5 px-5 py-4 text-sm text-slate-400">
+    <a href="{{ url('/') }}" target="_blank" class="hover:text-slate-200">Lihat situs &rarr;</a>
 </div>
