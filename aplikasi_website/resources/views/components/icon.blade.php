@@ -1,7 +1,7 @@
-{{-- @props(['name', 'size' => 'size-5']) --}}
+@props(['name', 'size' => 'size-5'])
 
 {{-- Ikon gaya Feather (garis). Tambah ikon baru dengan menambah entri di $paths. --}}
-{{-- @php
+@php
     $paths = [
         'cpu' => '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
         'sliders' => '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -22,6 +22,4 @@
         'menu' => '<path d="M3 12h18M3 6h18M3 18h18"/>',
         'x' => '<path d="M18 6 6 18M6 6l12 12"/>',
     ];
-@endphp --}}
-
-{{-- <svg {{ $attributes->merge(['class' => $size]) }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$name] ?? '' !!}</svg> --}}
+@endphp

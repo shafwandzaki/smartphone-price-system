@@ -2,13 +2,13 @@
 
 @php
     $menus = [
-        ['label' => 'Homepage',  'route' => 'pages.beranda'],
-        ['label' => 'About',  'route' => 'pages.tentang'],
-        ['label' => 'Prediction', 'route' => 'prediksi.create'],
+        ['label' => 'Beranda',  'route' => 'pages.beranda'],
+        ['label' => 'Tentang',  'route' => 'pages.tentang'],
+        ['label' => 'Prediksi', 'route' => 'prediksi.create'],
     ];
 
     $linkBase   = 'block px-4 py-2.5 rounded-xl transition-all duration-200 text-sm';
-    $linkActive = 'bg-[#31333a] text-white font-medium';
+    $linkActive = 'bg-white/5 backdrop-blur-md text-white font-medium';
     $linkIdle   = 'text-gray-300 hover:bg-white/5 hover:text-white';
 @endphp
 
@@ -64,7 +64,7 @@
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-2"
         @click.outside="open = false"
-        class="md:hidden absolute top-full left-0 w-full bg-[#1b1c20]/90 backdrop-blur-lg border-b border-white/10 px-3 py-4 space-y-1">
+        class="md:hidden absolute top-full left-0 w-full bg-white/5 backdrop-blur-lg border-white/5 px-3 py-4 space-y-1">
         @foreach ($menus as $menu)
             <a href="{{ route($menu['route']) }}"
                @click="open = false"
