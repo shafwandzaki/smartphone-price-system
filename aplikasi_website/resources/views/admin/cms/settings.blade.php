@@ -10,7 +10,7 @@
     Yang tampil di sini adalah teks yang sedang dipakai di situs. Mengosongkan satu kolom mengembalikannya ke teks bawaan.
 </p>
 
-<form method="POST" action="{{ $aksi }}" class="mt-6 max-w-2xl space-y-5 rounded-2xl border border-white/5 bg-ink-800/80 p-6">
+<form method="POST" action="{{ $aksi }}" class="mt-6 max-w-2xl space-y-5 rounded-2xl border border-white/5 bg-ink-800/80 p-4">
     @csrf
     @method('PUT')
 
@@ -33,7 +33,7 @@
     @endforeach
 
     <button type="submit"
-            class="rounded-full bg-linear-to-b from-accent-400 to-accent-500 px-6 py-2.5 text-sm font-semibold text-ink-950 shadow-lg shadow-accent-500/25 transition hover:brightness-110">
+            class="rounded-xl bg-blue-700 hover:bg-blue-500 px-6 py-2 text-sm font-semibold text-white shadow-lg transition">
         Simpan
     </button>
 </form>

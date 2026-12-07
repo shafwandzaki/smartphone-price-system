@@ -8,10 +8,10 @@
     $kelasInput = 'mt-2 w-full rounded-lg border border-white/10 bg-ink-900 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none focus:ring-1 focus:ring-accent-400';
 @endphp
 
-<a href="{{ route($rute . '.index') }}" class="text-sm text-slate-400 hover:text-white">&larr; Kembali ke daftar</a>
+<a href="{{ route($rute . '.index') }}" class="text-md font-semibold text-white hover:text-white/50">&larr; Kembali</a>
 
 <form method="POST" action="{{ $aksi }}" enctype="multipart/form-data"
-      class="mt-4 max-w-2xl space-y-5 rounded-2xl border border-white/5 bg-ink-800/80 p-6">
+      class="mt-4 max-w-2xl space-y-5 rounded-2xl border border-white/5 p-6">
     @csrf
     @if ($mengubah)
         @method('PUT')
@@ -76,10 +76,10 @@
 
     <div class="flex items-center gap-3 pt-2">
         <button type="submit"
-                class="rounded-full bg-linear-to-b from-accent-400 to-accent-500 px-6 py-2.5 text-sm font-semibold text-ink-950 shadow-lg shadow-accent-500/25 transition hover:brightness-110">
+                class="rounded-xl bg-blue-500 hover:bg-blue-400 px-6 py-2 text-sm font-semibold text-white">
             Simpan
         </button>
-        <a href="{{ route($rute . '.index') }}" class="text-sm text-slate-400 hover:text-white">Batal</a>
+        <a href="{{ route($rute . '.index') }}" class="text-sm font-semibold text-black px-6 py-2 bg-white rounded-xl hover:bg-white/60">Batal</a>
     </div>
 </form>
 @endsection

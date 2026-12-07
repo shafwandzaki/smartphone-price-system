@@ -5,12 +5,12 @@
 <div class="flex flex-wrap items-center justify-between gap-3">
     <p class="text-sm text-slate-400">{{ $baris->count() }} data. Urutan tampil di situs mengikuti kolom "Urutan".</p>
     <a href="{{ route($rute . '.create') }}"
-       class="rounded-full bg-linear-to-b from-accent-400 to-accent-500 px-5 py-2 text-sm font-semibold text-ink-950 shadow-lg shadow-accent-500/25 transition hover:brightness-110">
+       class="rounded-xl bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-accent-500/25 transition hover:brightness-110">
         + Tambah
     </a>
 </div>
 
-<div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80">
+<div class="mt-6 overflow-x-auto rounded-2xl border border-white/5 bg-ink-800/80 custom-scrollbar">
     <table class="w-full min-w-160 text-left text-sm">
         <thead class="border-b border-white/5 text-[11px] uppercase tracking-wider text-slate-500">
             <tr>
@@ -45,12 +45,12 @@
                         </td>
                     @endforeach
                     <td class="whitespace-nowrap px-4 py-3 text-right">
-                        <a href="{{ route($rute . '.edit', $row->id) }}" class="text-xs font-semibold text-accent-400 hover:underline">Ubah</a>
+                        <a href="{{ route($rute . '.edit', $row->id) }}" class="text-xs font-semibold text-blue-400 hover:underline">Ubah</a>
                         <form method="POST" action="{{ route($rute . '.destroy', $row->id) }}" class="ml-3 inline"
                               onsubmit="return confirm('Hapus data ini? Tindakan ini tidak dapat dibatalkan.')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-xs font-semibold text-red-300 hover:underline">Hapus</button>
+                            <button type="submit" class="text-xs font-semibold text-red-500 hover:underline">Hapus</button>
                         </form>
                     </td>
                 </tr>
