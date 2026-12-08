@@ -10,7 +10,7 @@
 <body class="custom-scrollbar bg-[#0A0C18] text-white">
     <x-navbar/>
 
-    <main class="flex-1 p-4 pt-20 md:p-12 overflow-y-auto h-full w-full">
+    <main class="flex-1 p-4 md:p-12 overflow-y-auto h-full w-full">
         
         {{-- Notifikasi sukses --}}
         @if(session('success'))

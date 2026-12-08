@@ -3,7 +3,7 @@
 
 @section('content')
 @php
-    $input = 'mt-2 w-full rounded-lg border border-white/10 bg-ink-900 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none focus:ring-1 focus:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-50';
+    $input = 'mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none focus:ring-1 focus:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-50';
     $label = 'block text-xs font-medium text-slate-300';
     $err = 'mt-1 text-xs text-red-400';
 @endphp
