@@ -8,14 +8,14 @@
     $err = 'mt-1 text-xs text-red-400';
 @endphp
 
-<section class="mx-auto max-w-5xl px-6 py-14" @pageshow.window="submitting = false"
+<section class="mx-auto max-w-5xl" @pageshow.window="submitting = false"
          x-data="prediksiForm(@js(['catalogUrl' => route('catalog.index'), 'brand' => old('brand', ''), 'model' => old('model', ''), 'storage' => old('storage_gb', '')]))">
 
-    <span class="pill">RANDOM FOREST &middot; CNN &middot; FUZZY MAMDANI</span>
-    <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-white md:text-5xl">
+    {{-- <span class="pill text-sm lg:text-md">Random Forest &middot; CNN &middot; Fuzzy Mamdani</span> --}}
+    <h1 class="mt-2 text-xl font-extrabold tracking-tight text-white md:text-5xl">
         Formulir Valuasi &amp; <span class="text-accent-400">Prediksi Harga</span>
     </h1>
-    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
+    <p class="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
         Masukkan spesifikasi lengkap dan foto smartphone untuk estimasi harga objektif berbasis data pasar sekunder.
     </p>
 
@@ -30,28 +30,28 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('prediksi.store') }}" enctype="multipart/form-data" class="mt-10 space-y-8"
+    <form method="POST" action="{{ route('prediksi.store') }}" enctype="multipart/form-data" class="mt-10 space-y-16"
           @submit="submitting = true">
         @csrf
 
         {{-- ============================== LANGKAH 1 ============================== --}}
-        <div class="card p-6 md:p-8">
-            <div class="flex items-start justify-between gap-4">
+        <div class="card md:p-8">
+            <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
                     <span class="icon-box"><x-icon name="smartphone" /></span>
                     <div>
-                        <h2 class="font-semibold text-white">Spesifikasi Teknis Perangkat</h2>
-                        <p class="text-xs text-slate-400">Masukkan spesifikasi teknis smartphone Anda</p>
+                        <h2 class="font-semibold text-sm text-white">Spesifikasi Perangkat</h2>
+                        <p class="text-xs text-slate-400">Masukkan spesifikasi smartphone Anda</p>
                     </div>
                 </div>
-                <span class="pill shrink-0">Langkah 1</span>
+                <span class="text-xs">Langkah 1</span>
             </div>
 
             <p x-show="loading" class="mt-6 text-sm text-slate-400">Memuat daftar model...</p>
             <p x-show="catalogError" x-cloak x-text="catalogError"
                class="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"></p>
 
-            <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="mt-6 grid gap-4 grid-cols-2 md:grid-cols-3">
                 <div>
                     <label class="{{ $label }}">Merek Smartphone <span class="text-red-400">*</span></label>
                     <select name="brand" x-model="brand" @change="onBrandChange()" required
@@ -88,7 +88,7 @@
                 </div>
 
                 <div>
-                    <label class="{{ $label }}">Kapasitas RAM <span class="text-xs text-slate-500">(otomatis dari model)</span></label>
+                    <label class="{{ $label }}">RAM <span class="text-xs text-slate-500">(otomatis dari model)</span></label>
                     <input type="text" readonly :value="ram ? ram + ' GB' : ''" placeholder="Terisi otomatis"
                            class="{{ $input }}">
                 </div>
@@ -118,7 +118,7 @@
                 </div>
 
                 <div>
-                    <label class="{{ $label }}">Kelengkapan Kotak (Box Asli) <span class="text-red-400">*</span></label>
+                    <label class="{{ $label }}">Kelengkapan (Box Asli) <span class="text-red-400">*</span></label>
                     <select name="has_box" required class="{{ $input }}">
                         <option value="">Pilih</option>
                         <option value="ya" @selected(old('has_box') === 'ya')>Ya</option>
@@ -127,7 +127,7 @@
                     @error('has_box') <p class="{{ $err }}">{{ $message }}</p> @enderror
                 </div>
 
-                <div class="md:col-span-2">
+                <div>
                     <label class="{{ $label }}">Aksesoris Bawaan Original (Kabel Bawaan) <span class="text-red-400">*</span></label>
                     <select name="has_accessories" required class="{{ $input }}">
                         <option value="">Pilih</option>
@@ -140,19 +140,19 @@
         </div>
 
         {{-- ============================== LANGKAH 2 ============================== --}}
-        <div class="card p-6 md:p-8">
+        <div class="card md:p-8">
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <span class="icon-box"><x-icon name="camera" /></span>
                     <div>
                         <h2 class="font-semibold text-white">Foto Kondisi Fisik</h2>
-                        <p class="text-xs text-slate-400">Unggah foto smartphone (1 sampai 6 foto)</p>
+                        <p class="text-xs text-slate-400">Unggah foto smartphone (1 - 6 foto)</p>
                     </div>
                 </div>
-                <span class="pill shrink-0">Langkah 2</span>
+                <span class="text-xs">Langkah 2</span>
             </div>
 
-            <div class="mt-6 rounded-lg bg-ink-700/50 px-4 py-3 text-xs leading-relaxed text-slate-300">
+            <div class="mt-4 rounded-lg bg-ink-700/50 text-xs leading-relaxed text-slate-400">
                 <span class="font-semibold text-white">Panduan:</span>
                 ambil foto di tempat terang, lepas casing pelindung, dan gunakan latar belakang polos.
                 Format JPG, PNG, atau WebP, maksimal 5 MB per foto. Tandai minimal satu foto sebagai
@@ -188,7 +188,7 @@
                         <div class="relative aspect-4/3 bg-ink-950">
                             <img :src="p.url" alt="Pratinjau foto" class="size-full object-cover">
                             <button type="button" @click="remove(i)" aria-label="Hapus foto"
-                                    class="absolute right-2 top-2 rounded-full bg-ink-950/80 p-1.5 text-slate-200 hover:bg-red-500/80">
+                                    class="absolute right-2 top-2 rounded-lg p-1 text-white bg-black/10 hover:bg-red-500/80">
                                 <x-icon name="x" size="size-4" />
                             </button>
                         </div>
@@ -208,9 +208,9 @@
         </div>
 
         {{-- ============================== KIRIM ============================== --}}
-        <div class="card flex flex-col items-start justify-between gap-5 p-6 md:flex-row md:items-center">
+        <div class="card flex items-start justify-between gap-4 md:px-8 md:flex-row md:items-center">
             <button type="submit" :disabled="!canSubmit"
-                    class="btn-primary px-10 py-3 text-base disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none">
+                    class="bg-blue-700 hover:bg-blue-500 rounded-xl btn-primary px-6 py-2 text-base disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none">
                 <svg x-show="submitting" x-cloak class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/>
                     <path d="M4 12a8 8 0 0 1 8-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
