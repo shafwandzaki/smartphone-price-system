@@ -17,10 +17,10 @@
     })->filter()->values();
 @endphp
 
-<section class="mx-auto max-w-5xl px-6 py-14">
+<section class="mx-auto max-w-5xl py-8">
     <div class="text-center">
-        <h1 class="text-3xl font-extrabold tracking-tight text-white md:text-4xl">Hasil Rekomendasi Harga</h1>
-        <p class="mt-4 inline-flex items-center gap-2 rounded-xl bg-ink-800/80 px-4 py-2 text-sm text-white">
+        <h1 class="text-xl font-extrabold tracking-tight text-white md:text-4xl">Hasil Rekomendasi Harga</h1>
+        <p class="mt-2 inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-4 py-2 text-sm text-white">
             {{ $prediksi->brand }} {{ $prediksi->model }}
             <span class="font-semibold text-accent-400">{{ $prediksi->ram_gb }}/{{ $prediksi->storage_gb }} GB</span>
         </p>
@@ -51,17 +51,17 @@
 
     {{-- ============================== SELESAI ============================== --}}
     @else
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
-            <div class="card p-6">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rekomendasi Harga Jual</p>
-                <p class="mt-3 text-3xl font-extrabold text-accent-400">{{ $rp($prediksi->recommended_price) }}</p>
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+            <div class="card p-4 md:p-6 bg-blue-700/30 border border-white/10 rounded-xl">
+                <p class="text-[10px] lg:text-xs font-semibold uppercase tracking-wider text-slate-400">Rekomendasi Harga Jual</p>
+                <p class="mt-3 text-2xl lg:text-3xl font-extrabold text-accent-400">{{ $rp($prediksi->recommended_price) }}</p>
                 @if ($prediksi->recommended_price_min && $prediksi->recommended_price_max)
                     <p class="mt-2 text-xs text-slate-400">Kisaran harga: {{ $rp($prediksi->recommended_price_min) }} - {{ $rp($prediksi->recommended_price_max) }}</p>
                 @endif
             </div>
-            <div class="card p-6">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Harga Pasar</p>
-                <p class="mt-3 text-3xl font-extrabold text-white">{{ $rp($prediksi->market_price) }}</p>
+            <div class="card p-4 md:p-6 bg-white/5 border border-white/10 rounded-xl">
+                <p class="text-[10px] lg:text-xs font-semibold uppercase tracking-wider text-slate-400">Harga Pasar</p>
+                <p class="mt-3 text-2xl lg:text-3xl font-extrabold text-white">{{ $rp($prediksi->market_price) }}</p>
                 <p class="mt-2 text-xs text-slate-400">
                     Estimasi berdasarkan spesifikasi
                     @if ($prediksi->market_price_min && $prediksi->market_price_max)
@@ -69,9 +69,9 @@
                     @endif
                 </p>
             </div>
-            <div class="card p-6">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kondisi Fisik</p>
-                <p class="mt-3 text-3xl font-extrabold {{ $warna }}">
+            <div class="card p-4 md:p-6 bg-white/5 border border-white/10 rounded-xl">
+                <p class="text-[10px] lg:text-xs font-semibold uppercase tracking-wider text-slate-400">Kondisi Fisik</p>
+                <p class="mt-3 text-2xl lg:text-3xl font-extrabold {{ $warna }}">
                     {{ $prediksi->condition_category }}
                     <span class="text-lg font-semibold">{{ number_format($skor, 0) }}/100</span>
                 </p>
@@ -82,7 +82,7 @@
         </div>
 
         <h2 class="mt-12 text-xl font-semibold text-white">Spesifikasi Smartphone</h2>
-        <div class="card mt-5 grid grid-cols-2 gap-px overflow-hidden bg-white/5 md:grid-cols-4">
+        <div class="card mt-5 grid grid-cols-2 gap-px overflow-hidden bg-white/5 md:grid-cols-4 rounded-xl border border-white/10">
             @foreach ([
                 'Merek & Model' => $prediksi->brand . ' ' . $prediksi->model,
                 'Kapasitas RAM' => $prediksi->ram_gb . ' GB',
@@ -101,7 +101,7 @@
         </div>
 
         <h2 class="mt-12 text-xl font-semibold text-white">Penjelasan Hasil</h2>
-        <div class="card mt-5 p-6 text-sm leading-relaxed text-slate-300">
+        <div class="card mt-4 md:mt-2 md:p-6 text-sm leading-relaxed text-slate-300">
             <p>
                 Harga rekomendasi dihitung sebagai
                 <span class="font-semibold text-white">{{ $prediksi->fuzzy_ratio }}%</span> dari estimasi harga pasar,
@@ -111,7 +111,7 @@
             @if ($aturan->isNotEmpty())
                 <ul class="mt-4 space-y-2">
                     @foreach ($aturan as $a)
-                        <li class="flex items-center justify-between gap-4 rounded-lg bg-ink-900/60 px-4 py-2.5">
+                        <li class="flex items-center justify-between gap-4 rounded-lg bg-white/5 px-4 py-2.5">
                             <span>{{ $a['teks'] }}</span>
                             <span class="shrink-0 text-xs text-slate-400">pengaruh {{ $a['kuat'] }}%</span>
                         </li>
@@ -139,11 +139,11 @@
             Versi model: Random Forest {{ $prediksi->rf_version }} &middot; CNN {{ $prediksi->cnn_version }} &middot; Fuzzy {{ $prediksi->fuzzy_version }}
         </p>
 
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="{{ route('prediksi.pdf', $prediksi) }}" class="inline-flex items-center gap-2 rounded-full bg-ink-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-ink-700">
+        <div class="mt-8 flex items-center justify-center gap-4 md:gap-8 sm:flex-row">
+            <a href="{{ route('prediksi.pdf', $prediksi) }}" class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white">
                 <x-icon name="file-text" size="size-4" /> Unduh PDF
             </a>
-            <a href="{{ route('prediksi.create') }}" class="btn-primary"><x-icon name="refresh-cw" size="size-4" /> Kembali Prediksi</a>
+            <a href="{{ route('prediksi.create') }}" class="inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 bg-white hover:bg-white/50 text-sm text-black font-semibold"><x-icon name="refresh-cw" size="size-4" /> Kembali Prediksi</a>
         </div>
     @endif
 </section>
