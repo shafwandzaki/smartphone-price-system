@@ -35,7 +35,7 @@
         <button type="button" @click="buka = true" class="rounded-xl bg-red-500/15 px-4 py-2 text-xs font-semibold text-red-500 hover:bg-red-400/30">Hapus</button>
 
         <div x-show="buka" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" @keydown.escape.window="buka = false">
-            <div class="w-full max-w-md rounded-2xl border border-white/10 bg-ink-800 p-6" @click.outside="buka = false">
+            <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#0A0C18]/50 backdrop-blur-md p-6" @click.outside="buka = false">
                 <h3 class="text-lg font-semibold text-white">Hapus prediksi ini?</h3>
                 <p class="mt-2 text-sm text-slate-400">Data prediksi, foto di penyimpanan, dan log API-nya akan dihapus permanen.</p>
                 <div class="mt-6 flex justify-end gap-3">
