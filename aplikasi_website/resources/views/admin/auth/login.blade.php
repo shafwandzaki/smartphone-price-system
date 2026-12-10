@@ -9,7 +9,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center bg-[#0C1322] px-6">
     <div class="w-full max-w-sm">
-        <p class="text-center text-2xl font-bold tracking-tight text-white">Re<span class="text-accent-400">sale</span> <span class="text-sm font-medium text-slate-500">Admin</span></p>
+        <p class="text-center text-2xl font-bold tracking-tight text-white">{{ config('app.name') }} <span class="text-sm font-medium text-slate-500">Admin</span></p>
 
         <form method="POST" action="{{ route('admin.login.submit') }}" class="mt-4 rounded-2xl bg-white/5 border border-white/10 bg-ink-800/80 p-7">
             @csrf

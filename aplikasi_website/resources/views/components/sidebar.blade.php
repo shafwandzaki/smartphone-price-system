@@ -28,7 +28,7 @@
 
 <div class="flex h-16 items-center justify-between border-b border-white/5 px-5">
     <a href="{{ route('admin.dashboard') }}" class="text-lg font-bold tracking-tight text-white">
-        Re<span class="text-accent-400">sale</span> <span class="text-xs font-medium text-slate-500">Admin</span>
+        {{ config('app.name') }} <span class="text-xs font-medium text-slate-500">Admin</span>
     </a>
     <button type="button" class="text-slate-400 md:hidden" @click="sidebar = false" aria-label="Tutup menu"><x-icon name="x" /></button>
 </div>

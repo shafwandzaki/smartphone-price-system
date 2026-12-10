@@ -2,11 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\TentangController;
 use App\Http\Controllers\PrediksiController;
-
-// Route::get('/', function () {
-//     return view('layouts/app');
-// });
 
 Route::view('/', 'pages.beranda')->name('pages.beranda');
 Route::view('/tentang', 'pages.tentang')->name('pages.tentang');
