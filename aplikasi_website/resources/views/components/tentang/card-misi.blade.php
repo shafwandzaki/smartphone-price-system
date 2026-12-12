@@ -1,6 +1,6 @@
 @props(['nomor', 'deskripsi', 'tag'])
 
-<div class="flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#0d1629] p-6 transition hover:border-sky-500/40">
+<div class="w-full flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#0d1629] p-6 transition hover:border-sky-500/40">
     <div>
         <div class="mb-5 flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-400">
             {{ $slot }}
@@ -13,7 +13,7 @@
         </p>
     </div>
 
-    <div class="mt-6 border-t border-slate-800/70 pt-3">
+    <div class="mt-2 md:mt-4 border-t border-slate-800/70 pt-2">
         <span class="text-[11px] font-medium text-slate-500">{{ $tag }}</span>
     </div>
 </div>

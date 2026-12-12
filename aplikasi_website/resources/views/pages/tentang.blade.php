@@ -1,11 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="-mx-10 -mt-10 md:-mx-12 md:-mt-12">
-        <x-tentang.hero-tentang />
-        <x-tentang.kisah />
-        <x-tentang.visi />
-        <x-tentang.misi />
-        <x-tentang.pendiri />
+    <x-tentang.bg />
+
+    <div>
+        <x-tentang.hero-tentang :teks="$teks" />
+        <x-tentang.kisah :teks="$teks" />
+        <x-tentang.visi :teks="$teks" />
+        <x-tentang.misi :missions="$missions" />
+        <x-tentang.pendiri :team="$team" />
     </div>
 @endsection

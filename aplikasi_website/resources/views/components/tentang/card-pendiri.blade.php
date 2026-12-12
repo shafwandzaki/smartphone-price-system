@@ -4,7 +4,14 @@
     <div>
         <!-- Foto Profil -->
         <div class="aspect-square w-full overflow-hidden rounded-xl bg-slate-800">
-            <img src="{{ $foto }}" alt="{{ $nama }}" class="h-full w-full object-cover object-top">
+            @if (file_exists(public_path($foto)))
+                <img src="{{ asset($foto) }}" alt="{{ $nama }}" class="h-full w-full object-cover object-top">
+            @else
+                {{-- Belum ada foto: tampilkan inisial --}}
+                <div class="flex h-full w-full items-center justify-center text-4xl font-bold text-sky-400">
+                    {{ collect(explode(' ', $nama))->take(2)->map(fn ($k) => mb_strtoupper(mb_substr($k, 0, 1)))->implode('') }}
+                </div>
+            @endif
         </div>
 
         <!-- Nama & Role -->
