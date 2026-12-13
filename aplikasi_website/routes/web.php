@@ -6,8 +6,8 @@ use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\TentangController;
 use App\Http\Controllers\PrediksiController;
 
-Route::view('/', 'pages.beranda')->name('pages.beranda');
-Route::view('/tentang', 'pages.tentang')->name('pages.tentang');
+Route::get('/', [BerandaController::class, 'index'])->name('pages.beranda');
+Route::get('/tentang', [TentangController::class, 'index'])->name('pages.tentang');
 
 Route::get('/prediksi', [PrediksiController::class, 'create'])->name('prediksi.create');
 Route::post('/prediksi', [PrediksiController::class, 'store'])->middleware('throttle:10,1')->name('prediksi.store');
