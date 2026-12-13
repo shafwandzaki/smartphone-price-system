@@ -38,6 +38,7 @@ class SiteContent
             'hero_text' => 'Resale adalah platform penaksir harga smartphone bekas berbasis kecerdasan buatan terpadu. Kami hadir untuk mengatasi masalah disparitas harga, ketidakpastian kondisi fisik, serta proses negosiasi yang tidak transparan di pasar gadget seken di Indonesia.',
             'story_title' => 'Lahir dari Obrolan Santai di Kelas',
             'story_text' => 'Bermula dari pengalaman kesulitan menentukan harga wajar saat menjual smartphone bekas secara online, antara takut kemurahan atau justru tak kunjung laku karena kemahalan. Tim kami yang terdiri dari praktisi data science dan antusias teknologi gadget berinisiatif merancang algoritma prediktif cerdas yang menggabungkan analitik harga pasar dengan inspeksi visual digital.',
+            'story_image' => null,      // path foto "Kisah Kami" di disk public (diunggah lewat admin)
             'vision_title' => 'Menjadi Standar Prediksi Harga Smartphone Bekas di Indonesia',
             'vision_text' => 'Menjadi standar rujukan untuk prediksi harga berbagai merek dan model smartphone bekas yang paling transparan, objektif, dan tepercaya di Indonesia.',
         ],
@@ -112,7 +113,7 @@ class SiteContent
      * 'photo' berisi path relatif terhadap folder public (siap untuk file_exists(public_path(...)) dan asset(...)).
      * Tanpa foto diisi path yang tidak ada, sehingga komponen menampilkan inisial.
      *
-     * @return array<int, array{name: string, role: string, photo: string, focus: array}>
+     * @return array<int, array{name: string, role: string, photo: string, focus: array, instagram: ?string, linkedin: ?string, github: ?string}>
      */
     public function pendiri(): array
     {
@@ -121,6 +122,9 @@ class SiteContent
             'role' => $r['role'],
             'photo' => $r['photo_path'] ? 'storage/' . $r['photo_path'] : 'images/team/_tanpa-foto.jpg',
             'focus' => $r['focus'] ?? [],
+            'instagram' => $r['instagram_url'] ?: null,
+            'linkedin' => $r['linkedin_url'] ?: null,
+            'github' => $r['github_url'] ?: null,
         ], $this->muat()['pendiri']);
     }
 
@@ -214,7 +218,7 @@ class SiteContent
             'faq' => Faq::aktif()->get(['question', 'answer'])->toArray(),
             'merek' => Merek::aktif()->pluck('name')->all(),
             'misi' => Misi::aktif()->get(['icon', 'tag', 'description'])->toArray(),
-            'pendiri' => Pendiri::aktif()->get(['name', 'role', 'photo_path', 'focus'])->toArray(),
+            'pendiri' => Pendiri::aktif()->get(['name', 'role', 'photo_path', 'focus', 'instagram_url', 'linkedin_url', 'github_url'])->toArray(),
         ]);
     }
 }

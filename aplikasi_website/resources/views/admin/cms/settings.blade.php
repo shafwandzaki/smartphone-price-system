@@ -10,7 +10,7 @@
     Yang tampil di sini adalah teks yang sedang dipakai di situs. Mengosongkan satu kolom mengembalikannya ke teks bawaan.
 </p>
 
-<form method="POST" action="{{ $aksi }}" class="mt-6 max-w-2xl space-y-5 rounded-2xl border border-white/5 bg-ink-800/80 p-4">
+<form method="POST" action="{{ $aksi }}" enctype="multipart/form-data" class="mt-6 max-w-2xl space-y-5 rounded-2xl border border-white/5 bg-ink-800/80 p-4">
     @csrf
     @method('PUT')
 
@@ -20,6 +20,12 @@
             <label class="block text-xs font-medium text-slate-300" for="f-{{ $nama }}">{{ $f['label'] }}</label>
             @if (($f['type'] ?? 'text') === 'textarea')
                 <textarea id="f-{{ $nama }}" name="{{ $nama }}" rows="4" class="{{ $kelasInput }}">{{ old($nama, $nilai[$nama] ?? '') }}</textarea>
+            @elseif (($f['type'] ?? 'text') === 'image')
+                @if (! empty($nilai[$nama]))
+                    <img src="{{ asset('storage/' . $nilai[$nama]) }}" alt="Gambar saat ini" class="mt-2 size-32 rounded-xl object-cover">
+                @endif
+                <input id="f-{{ $nama }}" type="file" name="{{ $nama }}" accept="image/jpeg,image/png,image/webp"
+                       class="mt-2 block w-full text-sm text-slate-300 file:mr-4 file:rounded-full file:border-0 file:bg-ink-700 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-slate-100 hover:file:bg-ink-600">
             @else
                 <input id="f-{{ $nama }}" type="text" name="{{ $nama }}" value="{{ old($nama, $nilai[$nama] ?? '') }}" class="{{ $kelasInput }}">
             @endif

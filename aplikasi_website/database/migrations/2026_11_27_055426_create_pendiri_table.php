@@ -13,6 +13,9 @@ return new class extends Migration
             $table->string('name', 120);
             $table->string('role', 120);
             $table->string('photo_path')->nullable();
+            $table->string('instagram_url')->nullable();
+            $table->string('linkedin_url')->nullable();
+            $table->string('github_url')->nullable();
             $table->json('focus')->nullable();        // daftar tag keahlian
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->boolean('is_active')->default(true);

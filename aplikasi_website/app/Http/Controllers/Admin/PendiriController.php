@@ -30,6 +30,12 @@ class PendiriController extends CmsController
              'help' => 'Pisahkan dengan koma, mis. Random Forest Regression, Data Scientist, API Engineer.'],
             ['name' => 'photo_path', 'label' => 'Foto', 'type' => 'image', 'dir' => 'pendiri', 'rules' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
              'help' => 'JPG, PNG, atau WebP, maksimal 2 MB. Kosongkan untuk mempertahankan foto lama.'],
+            ['name' => 'instagram_url', 'label' => 'Link Instagram', 'type' => 'text', 'rules' => ['nullable', 'url:http,https', 'max:255'],
+             'help' => 'Tautan lengkap, mis. https://instagram.com/username. Kosongkan bila tidak ada, ikonnya tidak akan tampil.'],
+            ['name' => 'linkedin_url', 'label' => 'Link LinkedIn', 'type' => 'text', 'rules' => ['nullable', 'url:http,https', 'max:255'],
+             'help' => 'Tautan lengkap, mis. https://www.linkedin.com/in/username.'],
+            ['name' => 'github_url', 'label' => 'Link GitHub', 'type' => 'text', 'rules' => ['nullable', 'url:http,https', 'max:255'],
+             'help' => 'Tautan lengkap, mis. https://github.com/username.'],
         ], $this->fieldDasar());
     }
 
