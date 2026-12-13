@@ -1,13 +1,13 @@
 @props(['missions' => []])
 
-<section class="mb-16 md:px-24 py-24">
+<section class="md:mb-16 py-20 lg:px-24">
     <div class="h-full w-full">
         <div class="mx-auto max-w-xl text-center">
-            <span class="inline-block rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[11px] font-semibold tracking-wider text-sky-400 uppercase">
+            <span class="inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[11px] md:text-sm font-semibold tracking-wider text-sky-400 uppercase">
                 Misi
             </span>
-            <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">Pilar Fundamental Resale</h2>
-            <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl md:text-4xl">Pilar Fundamental Resale</h2>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm md:text-base">
                 Prinsip utama yang kami pegang untuk membangun ekosistem transaksi gadget bekas yang sehat dan berkelanjutan.
             </p>
         </div>
