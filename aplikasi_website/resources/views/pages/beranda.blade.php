@@ -1,13 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="-mx-10 -mt-10 md:-mx-12 md:-mt-12">
-        <x-beranda.hero-beranda />
-        <x-beranda.statistik />
-        <x-beranda.cara-kerja />
-        <x-beranda.merek />
-        <x-beranda.fitur />
-        <x-beranda.faq />
-        <x-beranda.ajakan />
+    <x-beranda.bg />
+
+    <div>
+        <x-beranda.hero-beranda :teks="$teks" />
+        <x-beranda.statistik :stats="$stats" />
+        <x-beranda.cara-kerja :steps="$steps" />
+        <x-beranda.merek :brands="$brands" />
+        <x-beranda.fitur :features="$features" />
+        <x-beranda.faq :faqs="$faqs" />
+        <x-beranda.ajakan :teks="$teks" />
     </div>
 @endsection

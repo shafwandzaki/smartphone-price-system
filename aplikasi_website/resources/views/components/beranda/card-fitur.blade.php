@@ -1,12 +1,12 @@
 @props(['title', 'description'])
 
-<div class="flex items-start gap-4 rounded-2xl border border-slate-800/80 bg-[#0d1629] p-6 transition hover:border-sky-500/40">
+<div class="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition hover:border-sky-500/40">
     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-500/20 bg-sky-500/10 text-sky-400">
         {{ $slot }}
     </div>
     <div>
-        <h3 class="text-base font-semibold text-white">{{ $title }}</h3>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+        <h3 class="text-base md:text-lg lg:text-xl font-semibold text-white">{{ $title }}</h3>
+        <p class="mt-1.5 text-xs md:text-sm lg:text-base leading-relaxed text-slate-400">
             {{ $description }}
         </p>
     </div>
