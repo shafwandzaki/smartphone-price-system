@@ -7,7 +7,7 @@
     ];
 @endphp
 
-<footer {{ $attributes->merge(['class' => 'border-t border-white/5 bg-[#070D19]']) }}>
+<footer {{ $attributes->merge(['class' => 'border-t border-white/5 bg-[#070D19]/70']) }}>
     <div class="mx-auto max-w-6xl px-6 py-10 sm:py-12">
 
         {{-- Baris atas --}}

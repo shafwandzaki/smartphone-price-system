@@ -7,9 +7,9 @@
         ['label' => 'Prediksi', 'route' => 'prediksi.create'],
     ];
 
-    $linkBase   = 'block px-4 py-2.5 rounded-xl transition-all duration-200 text-sm';
+    $linkBase   = 'block px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-medium';
     $linkActive = 'bg-white/5 backdrop-blur-md text-white font-medium';
-    $linkIdle   = 'text-gray-300 hover:bg-white/5 hover:text-white';
+    $linkIdle   = 'text-gray-400 hover:bg-white/5 hover:text-white';
 @endphp
 
 <nav
@@ -20,6 +20,7 @@
 
     {{-- Background (berubah saat di-scroll) --}}
     <div
+        x-cloak
         :class="scrolled
             ? 'bg-white/5 backdrop-blur-lg border-white/5'
             : 'bg-transparent backdrop-blur-none border-transparent'"
@@ -30,7 +31,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-8 h-8 text-blue-500">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
         </svg>
-        <h2 class="text-xl font-bold text-white">{{ config('app.name') }}</h2>
+        <h2 class="text-lg md:text-2xl font-semibold text-white">{{ config('app.name') }}</h2>
     </a>
 
     {{-- Menu desktop --}}
