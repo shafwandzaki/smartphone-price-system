@@ -28,9 +28,7 @@
 
     {{-- Logo --}}
     <a href="{{ route('pages.beranda') }}" class="flex items-center gap-4">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-8 h-8 text-blue-500">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
+        <img src="icon/logo_resale.png" alt="Logo" class="w-8 h-8 md:h-10 md:w-10 bg-white rounded-lg md:rounded-xl">
         <h2 class="text-lg md:text-2xl font-semibold text-white">{{ config('app.name') }}</h2>
     </a>
 
