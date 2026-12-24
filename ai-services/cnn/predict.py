@@ -1,11 +1,10 @@
 import os
 import sys
-import random
 import pandas as pd
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
-from PIL import Image
+from PIL import Image, ImageOps
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "best_model.pth")
@@ -32,11 +31,11 @@ def load_model(device):
     model.eval()
     return model
 
-def calculate_condition_score(probs_dict, detected_raw_labels):
+def calculate_condition_score(probs_dict):
+    # Pembobotan kontinu (tanpa hard-threshold jump)
     total_penalty = 0.0
     for raw_label, prob in probs_dict.items():
-        factor = 1.0 if raw_label in detected_raw_labels else 0.15
-        total_penalty += prob * PENALTY_WEIGHTS[raw_label] * factor
+        total_penalty += prob * PENALTY_WEIGHTS[raw_label]
 
     score = max(0.0, min(100.0, 100.0 - total_penalty))
     score = round(score, 2)
@@ -91,7 +90,7 @@ def select_via_explorer():
 def select_from_test_list():
     """Menampilkan daftar bernomor dari folder dataset/test di terminal."""
     test_dir = os.path.join(BASE_DIR, "dataset", "test")
-    images = sorted([f for f in os.listdir(test_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png'))])
+    images = sorted([f for f in os.listdir(test_dir) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))])
     if not images:
         print("Tidak ada gambar di dalam folder dataset/test.")
         return None
@@ -128,7 +127,8 @@ def predict_image(image_path):
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
 
-    img = Image.open(image_path).convert("RGB")
+    img = Image.open(image_path)
+    img = ImageOps.exif_transpose(img).convert("RGB")
     input_tensor = transform(img).unsqueeze(0).to(device)
 
     with torch.no_grad():
@@ -136,9 +136,10 @@ def predict_image(image_path):
         probs = torch.sigmoid(outputs).squeeze(0).cpu().numpy()
 
     probs_dict = {RAW_CLASSES[i]: float(probs[i]) for i in range(len(RAW_CLASSES))}
+    # Threshold 0.5 hanya untuk label teks kerusakan, bukan untuk memotong skor
     detected_raw = [label for label, p in probs_dict.items() if p >= 0.5]
     detected_id = [LABEL_ID[label] for label in detected_raw]
-    score, category = calculate_condition_score(probs_dict, detected_raw)
+    score, category = calculate_condition_score(probs_dict)
 
     print("\n" + "=" * 58)
     print(f"   HASIL ANALISIS KONDISI FISIK: {os.path.basename(image_path)}")
@@ -164,7 +165,6 @@ def predict_image(image_path):
     }
 
 if __name__ == "__main__":
-    # Jika argumen file langsung diberikan lewat CLI (contoh: python predict.py dataset/test/foto.jpg)
     if len(sys.argv) >= 2:
         predict_image(sys.argv[1])
     else:
