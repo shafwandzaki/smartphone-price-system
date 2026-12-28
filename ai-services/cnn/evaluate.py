@@ -2,6 +2,8 @@ import os
 import torch
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
 from torch.utils.data import DataLoader
 from torchvision import models, transforms
 from PIL import Image
@@ -109,3 +111,27 @@ for i, class_name in enumerate(CLASSES):
     print(f"  False Negative (FN): {fn} | True Positive (TP) : {tp}")
 
 print("\n" + "="*50)
+
+# 7. Simpan Visualisasi Confusion Matrix (Heatmap)
+fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
+for i, (ax, cm, class_name) in enumerate(zip(axes, mcm, CLASSES)):
+    sns.heatmap(
+        cm,
+        annot=True,
+        fmt="d",
+        cmap="Blues",
+        cbar=False,
+        xticklabels=["Pred: 0 (Tidak)", "Pred: 1 (Ada)"],
+        yticklabels=["Asli: 0 (Tidak)", "Asli: 1 (Ada)"],
+        ax=ax,
+        annot_kws={"size": 14, "weight": "bold"},
+    )
+    ax.set_title(f"Confusion Matrix: {class_name}", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Prediksi Model")
+    ax.set_ylabel("Label Asli")
+
+plt.tight_layout()
+output_path = "confusion_matrix_heatmap.png"
+plt.savefig(output_path, dpi=300, bbox_inches="tight")
+print(f"Heatmap berhasil disimpan ke: {os.path.abspath(output_path)}")
+plt.show()
